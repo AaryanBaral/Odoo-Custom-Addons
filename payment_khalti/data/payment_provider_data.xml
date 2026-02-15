@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+      IMPORTANT:
+      Use the same pattern as Odoo's official payment providers (e.g. PayPal):
+      the template provider record lives under the `payment` module namespace.
+
+      `setup_provider(env, 'khalti')` (called in post_init_hook) expects this XMLID
+      so it can activate the provider and generate the method lines.
+    -->
+    <record id="payment_payment_provider_khalti" model="payment.provider">
+        <field name="name">Khalti</field>
+        <field name="code">khalti</field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_transaction_form_khalti" model="ir.ui.view">
+        <field name="name">payment.transaction.form.khalti</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <!-- Odoo 19: group names are gone, anchor to sheet -->
+            <xpath expr="//sheet" position="inside">
+                <group string="Khalti" invisible="provider_code != 'khalti'">
+                    <field name="khalti_pidx" readonly="1"/>
+                    <field name="khalti_transaction_id" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =========================================
+         SALE ORDER FORM
+         ========================================= -->
+    <record id="view_sale_order_form_nepali_bs" model="ir.ui.view">
+        <field name="name">sale.order.form.nepali.bs</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Keep Odoo default English (AD) date field, add BS right after it -->
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="date_order_bs"
+                       placeholder="YYYY-MM-DD (BS)"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- =========================================
+         QUOTATIONS LIST (quotes)
+         Parent: sale.view_quotation_tree
+         ========================================= -->
+    <record id="view_sale_order_list_quotes_nepali_bs" model="ir.ui.view">
+        <field name="name">sale.order.list.quotes.nepali.bs</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert BS column after Order Reference -->
+            <xpath expr="//list//field[@name='name']" position="after">
+                <field name="date_order_bs" string="Order Date (BS)" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- =========================================
+         SALES ORDERS LIST (orders)
+         Parent: sale.view_order_tree
+         ========================================= -->
+    <record id="view_sale_order_list_orders_nepali_bs" model="ir.ui.view">
+        <field name="name">sale.order.list.orders.nepali.bs</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert BS column after Order Reference -->
+            <xpath expr="//list//field[@name='name']" position="after">
+                <field name="date_order_bs" string="Order Date (BS)" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ==============================
+         PURCHASE ORDER FORM
+         ============================== -->
+    <record id="view_purchase_order_form_nepali_bs" model="ir.ui.view">
+        <field name="name">purchase.order.form.nepali.bs</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="date_order_bs"
+                       widget="nepali_bs_date"
+                       placeholder="YYYY-MM-DD (BS)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==============================
+         PURCHASE ORDER LIST (the one you are actually seeing)
+         External ID: purchase.purchase_order_kpis_tree
+         ============================== -->
+    <record id="view_purchase_order_kpis_tree_nepali_bs" model="ir.ui.view">
+        <field name="name">purchase.order.kpis.tree.nepali.bs</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+
+            <!-- In your screenshot, "Confirmation Date" exists => field is date_approve -->
+            <xpath expr="//list//field[@name='date_approve']" position="after">
+                <field name="date_order_bs" string="Order Date (BS)" optional="show"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

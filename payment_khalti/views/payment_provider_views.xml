@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_khalti" model="ir.ui.view">
+        <field name="name">payment.provider.form.khalti</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='provider_credentials']" position="inside">
+                <group invisible="code != 'khalti'">
+                    <field name="khalti_secret_key" password="True"/>
+                    <div class="text-muted">
+                        Use the <b>Sandbox</b> secret key when provider state is <b>Test</b>, and the <b>Live</b>
+                        secret key when state is <b>Enabled</b>.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

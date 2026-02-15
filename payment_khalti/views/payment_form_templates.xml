@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="redirect_form">
+        <form t-att-action="action_url" t-att-method="method or 'get'" id="khalti_redirect_form">
+            <input type="hidden" name="pidx" t-att-value="pidx"/>
+            <noscript>
+                <button type="submit">Continue to Khalti</button>
+            </noscript>
+        </form>
+    </template>
+</odoo>
